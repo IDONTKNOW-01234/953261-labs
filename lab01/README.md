@@ -18,8 +18,8 @@ Then open <http://localhost:3000> and <http://localhost:3000/api/me>.
 
 ## What I learned today
 
-_I learned about Command  and what it does in Terminal_
+_ I learned about Command  and what it does in Terminal. _
 
 ## AI-use statement
 
-_No AI tools used._
+_ No AI tools used. _
