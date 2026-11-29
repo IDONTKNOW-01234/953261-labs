@@ -8,7 +8,7 @@ console.log("=== Kad Café menu ===");
 menu.forEach((item) => console.log(menuLine(item)));
 
 console.log("\n=== Today's orders ===");
-//TODO (Part D): print one line per order, e.g.  "A001 Mint — 160 THB"
+// TODO (Part D): print one line per order, e.g.  "A001 Mint — 160 THB"
 orders.forEach((order) =>
   console.log(`${order.id} ${order.customer} — ${orderTotal(order, menu)} THB`)
 );

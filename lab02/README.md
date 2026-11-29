@@ -22,7 +22,7 @@ itemsWithTag(menu, tag) returns the names of items that have the given tag. It u
 
 ## What I learned today
 
-I learned that map use to change every item, filter use to keep only some items,find to get the first match, reduce to get one value from all items.
+I learned that map use to change every item, filter use to get only some items, find use to get the first match, reduce use to get one value from all items.
 
 ## AI-use statement
 

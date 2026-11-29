@@ -21,14 +21,14 @@ export function availableItems(menu) {
 // Return the item with this id, or undefined if there is none.
 // findItem(menu, "F01") → { id: "F01", name: "Khao Soi", ... }
 export function findItem(menu, id) {
-  return menu.find((item) => item.id === id );
+  return menu.find((item) => item.id === id);
 }
 
 // Task 4 — filter + map
 // Return the NAMES of the available items in one category.
 // availableIn(menu, "dessert") → ["Mango Sticky Rice", "Coconut Ice Cream"]
 export function availableIn(menu, category) {
-  return menu.filter((item) => item.category === category&& item.available).map((item) => item.name)
+  return menu.filter((item) => item.category === category && item.available).map((item) => item.name)
 }
 
 // Task 5 — template literal + destructuring
@@ -38,7 +38,7 @@ export function availableIn(menu, category) {
 // Hint: start with  const { name, price, available } = item;
 export function menuLine(item) {
   const { name, price, available } = item;
-  return `${name} — ${price} THB${available ? "" : " (sold out)"}`;
+  return available ? `${name} — ${price} THB` : `${name} — ${price} THB (sold out)`;
 }
 
 // Task 6 — spread
@@ -46,10 +46,8 @@ export function menuLine(item) {
 // The original item must not change.
 // withDiscount({ ..., price: 45 }, 10) → { ..., price: 41 }   (45 × 0.9 = 40.5 → 41)
 export function withDiscount(item, percent) {
-  return {
-    ...item,
-    price: Math.round(item.price * (1 - percent / 100))
-  };
+  const discountedPrice = Math.round(item.price * (1 - percent / 100));
+  return { ...item, price: discountedPrice };
 }
 
 // Task 7 — reduce + find
@@ -57,10 +55,12 @@ export function withDiscount(item, percent) {
 // Each line costs  (price of that menu item) × qty.
 // orderTotal(orders[0], menu) → 160   (2 × 45 + 1 × 70)
 export function orderTotal(order, menu) {
+  if (!order?.items || !menu) return 0;
+
   return order.items.reduce((total, line) => {
-  const menuItem = menu.find((m) => m.id === line.menuId);
-  return total + menuItem.price * line.qty;
-}, 0);
+    const menuItem = menu.find(item => item.id === line.menuId);
+    return total + (menuItem ? menuItem.price * line.qty : 0);
+  }, 0);
 }
 
 // Task 8 — map + reduce   (this is quiz Q10 again!)
@@ -69,18 +69,24 @@ export function orderTotal(order, menu) {
 export function averageOrder(orders, menu) {
   if (orders.length === 0) return 0;
   const total = orders.reduce((sum, order) => sum + orderTotal(order, menu), 0);
-  return Math.round((total / orders.length) * 100) / 100;
+  return parseFloat((total / orders.length).toFixed(2));
 }
 
 // ───────────── Stretch (optional) ─────────────
 
 // Task 9 — return the NAME of the item with the highest total quantity sold.
 export function bestSeller(orders, menu) {
-  const quantities = orders
-    .flatMap((order) => order.items)
-    .reduce((acc, line) => ({ ...acc, [line.menuId]: (acc[line.menuId] || 0) + line.qty }), {});
-  const bestId = Object.keys(quantities).reduce((a, b) => quantities[a] > quantities[b] ? a : b, null);
-  const bestItem = menu.find((item) => item.id === bestId);
+  const sales = orders
+    .flatMap(order => order.items)
+    .reduce((acc, line) => {
+      acc[line.menuId] = (acc[line.menuId] || 0) + line.qty;
+      return acc;
+    }, {});
+  const bestId = Object.keys(sales).reduce(
+    (best, id) => (best === null || sales[id] > sales[best] ? id : best),
+    null
+  );
+  const bestItem = menu.find(item => item.id === bestId);
   return bestItem ? bestItem.name : undefined;
 }
 
@@ -93,5 +99,12 @@ export function namesByCategory(menu) {
     }
     acc[item.category].push(item.name);
     return acc;
+
   }, {});
+}
+export function itemsWithTag(menu, tag) {
+  return menu
+
+    .filter(item => item.tags.includes(tag))
+    .map(item => item.name);
 }
