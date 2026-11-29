@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | _Kanokporn Chanta_ |
+| **Nickname** | _Bam_ |
+| **Student ID** | _692115001_ |
 | **Section** | 701 |
 
 ## How to run
@@ -18,12 +18,12 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_Name of your function, what it returns, and which array methods it uses._
+itemsWithTag(menu, tag) returns the names of items that have the given tag. It uses filter to keep matching items and map to get their names.
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: when would you use map, filter, find and reduce?_
+I learned that map use to change every item, filter use to keep only some items,find to get the first match, reduce to get one value from all items.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+No AI tools used.
