@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | _Kanokporn Chanta_ |
+| **Nickname** | _Bam_ |
+| **Student ID** | _692115001_ |
 | **Section** | 701 |
 
 ## How to run
@@ -22,7 +22,14 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | Request | Answer |
 |---|---|
 | `GET /api/shop` | 200, the shop |
-| _add one row for each of your routes_ | |
+| `GET /api/hello` | 200, greeting message |
+| `GET /api/menu` | 200, all 9 menu items |
+| `GET /api/menu?category=drink` | 200, only the drinks |
+| `GET /api/menu/:id` | 200, one item; 404 for an unknown id |
+| `POST /api/orders` | 201, the new order; 400 for an unknown item or a bad qty |
+| `GET /api/orders` | 200, all orders |
+| `DELETE /api/orders/:id` | 204, no body; 404 for an unknown id |
+| any other `/api` address | 404, an error message |
 
 ## Screenshot
 
@@ -34,6 +41,11 @@ _Order two items on your page and take a screenshot: save it as `screenshot.png`
 
 _Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
 
+400 is Bad Request happened when send wrong address. like qty is 0. 404 is Not Found happened when send wrong data. like a broken or mistyped URL.
+the orders gone after a restart because the old process terminates and its memory is completely cleared when restart.
+
 ## AI-use statement
 
 _Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+
+Yes, I used AI to explain some code for me.
