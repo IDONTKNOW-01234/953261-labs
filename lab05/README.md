@@ -35,7 +35,7 @@ _Take a screenshot of your /menu page: save it as `screenshot.png` in lab05 and 
 ## What I learned today
 
 _Write 2–3 sentences in your own words: what is the difference between `<% %>`, `<%= %>` and `<%- %>`? Why do we use partials?_
-`<% %>` still run the code but didn't show anything on the browser. `<%= %>` shows a value on the browser, like text or variables.`<%- %>`shows raw HTML, Like partials, rich text. We use partials because it like a template that we use in many pages, we don't have to change new link in every file.
+`<% %>` still run the code but didn't show anything on the browser. `<%= %>` shows a value on the browser, like text or variables.`<%- %>`shows raw HTML, Like partials, rich text. We use partials because it like a template that we use in many pages, we don't have to change new link in every file and eazy to fix.
 
 ## AI-use statement
 
